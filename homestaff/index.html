@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HomeStaff UAE — Maid visa, Emirates ID & salary organiser</title>
+  <meta name="description" content="Private iOS and Android app for UAE households: expiry reminders for your maid's or driver's visa, work permit and Emirates ID, salary proof with signatures, leave tracker, and gratuity estimates. No account, no cloud.">
+  <link rel="icon" href="img/icon.svg">
+  <meta property="og:title" content="HomeStaff UAE — household staff, organised">
+  <meta property="og:description" content="Visa & Emirates ID reminders, salary receipts and leave tracking for your domestic workers. Private, on your phone.">
+  <meta property="og:image" content="img/01-home.jpg">
+  <style>
+    @font-face { font-family: Manrope; font-weight: 200 800; font-display: swap; src: url("fonts/Manrope-latin-var.woff2") format("woff2"); }
+    :root { --bg: #F7F5F0; --surface: #fff; --text: #10201D; --text-2: #4A5753; --primary: #0B3B36; --primary-2: #082C28; --soft: #E4EEEA; --border: #E7E2D8; --warn: #FCF1DC; --gold: #C8A24A; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #07110F; --surface: #0E1A17; --text: #E9F0ED; --text-2: #AEBDB8; --primary: #7ED3C2; --primary-2: #6CC2B1; --soft: #123530; --border: #1E302B; --warn: #33260D; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 Manrope, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    a { color: var(--primary); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 19px; color: var(--text); text-decoration: none; }
+    .brand img { width: 36px; height: 36px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border-radius: 14px; background: var(--primary); color: #fff; font-weight: 700; text-decoration: none; border: 0; font-size: 16px; cursor: pointer; }
+    @media (prefers-color-scheme: dark) { .btn { color: #06201d; } }
+    .btn.ghost { background: var(--soft); color: var(--text); }
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 30px 0 60px; }
+    .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; margin: 0 0 16px; letter-spacing: -.5px; }
+    .hero p.lead { font-size: 19px; color: var(--text-2); margin: 0 0 26px; max-width: 560px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .note { font-size: 14px; color: var(--text-2); margin-top: 14px; }
+    .phones { position: relative; height: 560px; }
+    .phone { position: absolute; width: 250px; border-radius: 36px; background: #0b1211; padding: 8px; box-shadow: 0 24px 50px rgba(0,0,0,.22); }
+    .phone img { width: 100%; display: block; border-radius: 29px; }
+    .phone.a { left: 10%; top: 0; transform: rotate(-4deg); z-index: 2; }
+    .phone.b { right: 2%; top: 60px; transform: rotate(5deg); }
+    section { padding: 56px 0; }
+    h2 { font-size: clamp(26px, 3.4vw, 36px); margin: 0 0 10px; letter-spacing: -.3px; }
+    .sub { color: var(--text-2); margin: 0 0 30px; max-width: 640px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--surface); border-radius: 18px; padding: 22px; border: 1px solid var(--border); }
+    .card h3 { margin: 10px 0 6px; font-size: 18px; }
+    .card p { margin: 0; color: var(--text-2); font-size: 15.5px; }
+    .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--soft); color: var(--primary); display: grid; place-items: center; }
+    .ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; border-radius: 22px; border: 1px solid var(--border); display: block; }
+    .shots figcaption { font-size: 14px; color: var(--text-2); margin-top: 8px; text-align: center; }
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .price { font-size: 32px; font-weight: 800; margin: 6px 0; }
+    .price small { font-size: 15px; font-weight: 600; color: var(--text-2); }
+    .card ul { padding-left: 20px; margin: 10px 0 0; color: var(--text-2); font-size: 15.5px; }
+    .card.hl { border: 2px solid var(--primary); }
+    .signup { background: radial-gradient(90% 80% at 100% 0%, rgba(217,184,102,.2), transparent 60%), linear-gradient(150deg, #0F4D46, #0B3B36 55%, #082C28); color: #fff; border-radius: 26px; padding: 40px 28px; text-align: center; }
+    .signup p { color: rgba(255,255,255,.88); max-width: 560px; margin: 0 auto 24px; }
+    .signup .btn { background: #fff; color: #0B3B36; }
+    .placeholder { margin-top: 18px; font-size: 13px; background: rgba(255,255,255,.12); border: 1px dashed rgba(255,255,255,.5); border-radius: 12px; padding: 10px 14px; display: inline-block; }
+    .disclaimer { background: var(--warn); border-radius: 16px; padding: 16px 18px; font-size: 14.5px; }
+    footer { padding: 36px 0 50px; color: var(--text-2); font-size: 14px; }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-bottom: 20px; }
+      .phones { height: 440px; max-width: 420px; margin: 0 auto; width: 100%; }
+      .phone { width: 190px; border-radius: 28px; }
+      .phone img { border-radius: 22px; }
+      .grid, .pricing { grid-template-columns: 1fr; }
+      .shots { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#"><img src="img/icon.svg" alt="">HomeStaff UAE</a>
+      <div class="cta-row">
+        <a class="btn ghost" href="gratuity-calculator.html">Free Gratuity Calculator</a>
+        <a class="btn" href="#download">Download</a>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div>
+        <h1>Your maid’s visa, salary and leave — never late again.</h1>
+        <p class="lead">HomeStaff is a private iOS &amp; Android app for UAE households that employ a housemaid, nanny, driver, cook or gardener. It reminds you before visas, work permits and Emirates IDs expire, keeps proof of every salary payment, and tracks annual leave.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://apps.apple.com/app/id6840530294" target="_blank" rel="noopener">App Store (iPhone)</a>
+          <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.celikapps.homestaff" target="_blank" rel="noopener">Google Play (Android)</a>
+        </div>
+        <p class="note">iOS &amp; Android · English &amp; العربية · No account · Data stays on your phone · <a href="gratuity-calculator.html">Try our free UAE Gratuity Calculator →</a></p>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <div class="phone a"><img src="img/01-home.jpg" alt=""></div>
+        <div class="phone b"><img src="img/01-home-ar.jpg" alt=""></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Built for the paperwork nobody warns you about</h2>
+      <p class="sub">One worker can have a residence visa, a MOHRE work permit, an Emirates ID, a passport, a medical insurance card and a contract — each with its own expiry date. HomeStaff keeps them in one place.</p>
+      <div class="grid">
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></div>
+          <h3>Expiry reminders</h3><p>Notifications 90, 60, 30, 7 and 1 day before any document expires — you choose the schedule. Warns you when the visa and work permit dates don’t match.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg></div>
+          <h3>Salary proof</h3><p>Record each month’s payment (WPS, bank, cash or exchange house) with a receipt photo or the worker’s on-screen signature. Late months are flagged against the 10-working-day rule.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
+          <h3>Leave & gratuity</h3><p>Annual leave balance per the Domestic Workers Law (30 days a year), sick-leave usage, return-ticket date and a clearly labelled end-of-service estimate.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></div>
+          <h3>Payslip PDFs</h3><p>Generate a clean salary receipt with the worker’s signature and share it on WhatsApp or email in two taps.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Family documents too</h3><p>Track your own family’s passports, Emirates IDs and visas alongside your staff.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></div>
+          <h3>Private by design</h3><p>No account, no server, no analytics. Photos and data live only on your phone; you control backups.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>A look inside</h2>
+      <p class="sub">Screens from the current test build (sample data).</p>
+      <div class="shots">
+        <figure><img src="img/01-home.jpg" alt="Dashboard with expired and expiring documents and salary status" loading="lazy"><figcaption>Everything that needs attention</figcaption></figure>
+        <figure><img src="img/02-person.jpg" alt="Worker profile with documents and visa/permit warning" loading="lazy"><figcaption>One profile per worker</figcaption></figure>
+        <figure><img src="img/05-payment.jpg" alt="Salary payment form with signature pad" loading="lazy"><figcaption>Pay, sign, done</figcaption></figure>
+        <figure><img src="img/04-leave.jpg" alt="Annual leave balance and sick leave tracker" loading="lazy"><figcaption>Leave balance, explained</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Simple pricing</h2>
+      <p class="sub">Start free. Upgrade only if you manage more than one worker or want PDF receipts and backups.</p>
+      <div class="pricing">
+        <div class="card"><h3>Free</h3><div class="price">$0</div><ul><li>1 worker</li><li>Up to 5 documents</li><li>Reminders, salary log, leave tracker</li><li>Data backup (.json)</li></ul></div>
+        <div class="card hl"><h3>Pro — yearly</h3><div class="price">$19.99 <small>/ year</small></div><ul><li>Unlimited workers & family</li><li>Unlimited documents & photos</li><li>PDF salary receipts</li><li>Backup & restore</li></ul></div>
+        <div class="card"><h3>Pro — lifetime</h3><div class="price">$39.99 <small>once</small></div><ul><li>Everything in Pro, forever</li><li>Pay once through App Store or Google Play</li></ul></div>
+      </div>
+      <p class="note">Prices may be shown in AED by App Store or Google Play. Cancel yearly subscription anytime in Settings.</p>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="signup">
+        <h2>Download HomeStaff UAE</h2>
+        <p>Start free with 1 worker and up to 5 documents. No account, no cloud, no ads — your documents stay private on your phone.</p>
+        <div class="cta-row" style="justify-content:center;">
+          <a class="btn" href="https://apps.apple.com/app/id6840530294" target="_blank" rel="noopener">Download on App Store</a>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.celikapps.homestaff" target="_blank" rel="noopener">Get it on Google Play</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="disclaimer"><b>Independent app, not legal advice.</b> HomeStaff is built by an independent developer and is not affiliated with MOHRE, ICP, GDRFA, Tadbeer or any government entity. The in-app rules summary links to its public sources and shows when it was last checked; always confirm with MOHRE before acting.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">© 2026 HomeStaff UAE · <a href="gratuity-calculator.html">Free Gratuity Calculator</a> · <a href="https://furkancelik16.github.io/celikapps/homestaff/privacy.html">Privacy Policy</a> · Contact: <a href="mailto:celikapps.dev@gmail.com">celikapps.dev@gmail.com</a></div>
+  </footer>
+</body>
+</html>

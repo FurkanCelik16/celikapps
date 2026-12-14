@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UAE Maid &amp; Domestic Worker Gratuity &amp; Final Settlement Calculator (2026) — HomeStaff UAE</title>
+  <meta name="description" content="Free UAE domestic worker gratuity and final settlement calculator. Estimate end-of-service gratuity, unused annual leave pay, return ticket, and 10-day settlement deadline for housemaids, nannies, and drivers in Dubai and UAE.">
+  <link rel="icon" href="img/icon.svg">
+  <meta property="og:title" content="UAE Domestic Worker Gratuity & Final Settlement Calculator">
+  <meta property="og:description" content="Calculate your housemaid, nanny, or driver's end-of-service gratuity, unused annual leave cash, and net final settlement in AED. Free & private.">
+  <meta property="og:image" content="img/01-home.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is domestic worker end-of-service gratuity calculated in the UAE?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "UAE Federal Decree-Law No. 9 of 2022 (Article 22) delegates the exact end-of-service gratuity rules for domestic workers to a Cabinet decision. Many households use the benchmark from the repealed Federal Law No. 10 of 2017 — 14 days of basic wage per year of continuous service after completing at least one full year — as an estimate, and confirm the final amount with MOHRE or Tadbeer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many annual leave days is a housemaid or nanny entitled to in the UAE?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under UAE Federal Decree-Law No. 9 of 2022, domestic workers are entitled to 30 days of paid annual leave per year of service (or 2 days per month if service is between 6 and 12 months)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When must a domestic worker's final settlement be paid in the UAE?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All financial entitlements owed to a domestic worker at the end of employment should be settled within 10 days from the end of the contract or last working day."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    @font-face { font-family: Manrope; font-weight: 200 800; font-display: swap; src: url("fonts/Manrope-latin-var.woff2") format("woff2"); }
+    :root { --bg: #F7F5F0; --surface: #fff; --text: #10201D; --text-2: #4A5753; --primary: #0B3B36; --primary-2: #082C28; --soft: #E4EEEA; --border: #E7E2D8; --warn: #FCF1DC; --warn-text: #63460F; --gold: #C8A24A; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #07110F; --surface: #0E1A17; --text: #E9F0ED; --text-2: #AEBDB8; --primary: #7ED3C2; --primary-2: #6CC2B1; --soft: #123530; --border: #1E302B; --warn: #33260D; --warn-text: #F5DCA2; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16.5px/1.55 Manrope, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    a { color: var(--primary); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 19px; color: var(--text); text-decoration: none; }
+    .brand img { width: 34px; height: 34px; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--primary); color: #fff; font-weight: 700; text-decoration: none; border: 0; font-size: 15px; cursor: pointer; }
+    @media (prefers-color-scheme: dark) { .btn { color: #06201d; } }
+    .btn.ghost { background: var(--soft); color: var(--text); }
+    .hero-mini { padding: 20px 0 28px; }
+    .hero-mini h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.12; margin: 0 0 10px; letter-spacing: -.4px; }
+    .hero-mini p { color: var(--text-2); margin: 0; max-width: 720px; font-size: 17px; }
+    .calc-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 22px; align-items: start; }
+    .card { background: var(--surface); border-radius: 20px; padding: 24px; border: 1px solid var(--border); }
+    .card h2 { font-size: 20px; margin: 0 0 16px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 650; margin-bottom: 5px; color: var(--text); }
+    .field small { display: block; font-size: 12.5px; color: var(--text-2); margin-top: 4px; }
+    input[type="date"], input[type="number"], select {
+      width: 100%; padding: 11px 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font: 15.5px/1.3 inherit;
+    }
+    input:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; }
+    .result-box { background: radial-gradient(90% 80% at 100% 0%, rgba(217,184,102,.18), transparent 60%), linear-gradient(150deg, #0F4D46, #0B3B36 55%, #082C28); color: #fff; border-radius: 20px; padding: 24px; margin-bottom: 16px; }
+    .result-label { font-size: 13.5px; opacity: .85; text-transform: uppercase; letter-spacing: .6px; font-weight: 700; }
+    .result-total { font-size: clamp(32px, 5vw, 44px); font-weight: 800; margin: 6px 0 4px; letter-spacing: -.5px; }
+    .result-sub { font-size: 14px; opacity: .88; }
+    .lines { list-style: none; padding: 0; margin: 0; }
+    .lines li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+    .lines li:last-child { border-bottom: 0; }
+    .lines li span:first-child { color: var(--text-2); }
+    .lines li strong { font-weight: 700; white-space: nowrap; }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: var(--soft); color: var(--primary); margin-bottom: 12px; }
+    .warn { background: var(--warn); color: var(--warn-text); border-radius: 14px; padding: 14px 16px; font-size: 13.5px; margin-top: 16px; }
+    .cta-box { background: var(--soft); border: 1px solid var(--border); border-radius: 20px; padding: 22px; margin-top: 18px; }
+    .cta-box h3 { margin: 0 0 6px; font-size: 18px; }
+    .cta-box p { margin: 0 0 14px; font-size: 14.5px; color: var(--text-2); }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    section.faq { padding: 44px 0 28px; }
+    section.faq h2 { font-size: 26px; margin: 0 0 16px; }
+    .faq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .faq-item h3 { margin: 0 0 8px; font-size: 16.5px; }
+    .faq-item p { margin: 0; font-size: 14.5px; color: var(--text-2); }
+    footer { padding: 28px 0 44px; color: var(--text-2); font-size: 14px; }
+    @media (max-width: 860px) {
+      .calc-grid, .field-row, .faq-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="index.html"><img src="img/icon.svg" alt="">HomeStaff UAE</a>
+      <div class="nav-actions">
+        <button class="btn ghost" id="lang-toggle" type="button">العربية</button>
+        <a class="btn" href="https://apps.apple.com/app/id6840530294" target="_blank" rel="noopener" data-i18n="nav_app">Get the App</a>
+      </div>
+    </header>
+
+    <div class="hero-mini">
+      <span class="pill" data-i18n="badge">Free UAE Household Tool · No Sign-up</span>
+      <h1 data-i18n="h1">UAE Maid &amp; Domestic Worker Gratuity &amp; Final Settlement Calculator</h1>
+      <p data-i18n="lead">Estimate end-of-service gratuity, unused annual leave pay, return ticket, and total final settlement in AED for your housemaid, nanny, driver, or cook — privately in your browser.</p>
+    </div>
+
+    <div class="calc-grid">
+      <div class="card">
+        <h2 data-i18n="inputs_title">Employment Details</h2>
+        <div class="field-row">
+          <div class="field">
+            <label for="startDate" data-i18n="l_start">Contract / Start Date</label>
+            <input type="date" id="startDate" value="2024-01-15">
+          </div>
+          <div class="field">
+            <label for="endDate" data-i18n="l_end">Last Working Day</label>
+            <input type="date" id="endDate" value="2026-12-14">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="salary" data-i18n="l_salary">Monthly Basic Salary (AED)</label>
+            <input type="number" id="salary" min="0" step="50" value="2500">
+          </div>
+          <div class="field">
+            <label for="daysPerYear" data-i18n="l_rate">Gratuity Rate (days / year)</label>
+            <input type="number" id="daysPerYear" min="0" max="60" step="1" value="14">
+            <small data-i18n="h_rate">Default 14 days/year (historical domestic worker benchmark).</small>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="unpaidDays" data-i18n="l_unpaid_leave">Unpaid Leave Days Taken</label>
+            <input type="number" id="unpaidDays" min="0" step="1" value="0">
+            <small data-i18n="h_unpaid_leave">Deducted from continuous service days.</small>
+          </div>
+          <div class="field">
+            <label for="unusedLeave" data-i18n="l_unused_leave">Unused Annual Leave (days)</label>
+            <input type="number" id="unusedLeave" min="0" step="0.5" value="15">
+            <small data-i18n="h_unused_leave">30 days/year under UAE Domestic Workers Law.</small>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="unpaidSalary" data-i18n="l_unpaid_sal">Unpaid / Final Month Salary (AED)</label>
+            <input type="number" id="unpaidSalary" min="0" step="50" value="0">
+          </div>
+          <div class="field">
+            <label for="ticketValue" data-i18n="l_ticket">Return Ticket Value (AED, optional)</label>
+            <input type="number" id="ticketValue" min="0" step="50" value="0">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="advances" data-i18n="l_advances">Outstanding Salary Advances (AED, deducted)</label>
+          <input type="number" id="advances" min="0" step="50" value="0">
+        </div>
+      </div>
+
+      <div>
+        <div class="result-box">
+          <div class="result-label" data-i18n="res_label">Estimated Net Final Settlement</div>
+          <div class="result-total" id="netTotal">AED 0.00</div>
+          <div class="result-sub" id="serviceSummary">0 years · Daily wage: AED 0.00</div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="breakdown_title">Step-by-Step Breakdown</h2>
+          <ul class="lines">
+            <li><span data-i18n="b_gratuity">End-of-service gratuity estimate</span><strong id="outGratuity">AED 0.00</strong></li>
+            <li><span data-i18n="b_leave">Unused annual leave cash</span><strong id="outLeave">AED 0.00</strong></li>
+            <li><span data-i18n="b_salary">Unpaid / final month salary</span><strong id="outSalary">AED 0.00</strong></li>
+            <li><span data-i18n="b_ticket">Return ticket allowance</span><strong id="outTicket">AED 0.00</strong></li>
+            <li><span data-i18n="b_advances">Less: salary advances</span><strong id="outAdvances">- AED 0.00</strong></li>
+            <li><span data-i18n="b_deadline">10-day settlement deadline</span><strong id="outDeadline">—</strong></li>
+          </ul>
+          <div class="warn" data-i18n="legal_warn">
+            <b>Estimate only — not legal advice.</b> Federal Decree-Law No. 9 of 2022 (Art. 22) leaves domestic worker gratuity rules to a Cabinet decision. This calculator uses 14 days/year (from repealed Law 10/2017) as a default estimate after 1 completed year. Always verify final figures with MOHRE or Tadbeer.
+          </div>
+        </div>
+
+        <div class="cta-box">
+          <h3 data-i18n="cta_title">Export a bilingual signed PDF settlement &amp; never miss a visa date</h3>
+          <p data-i18n="cta_body">HomeStaff UAE tracks your maid or driver's visa, Emirates ID, WPS salary receipts, annual leave, and end-of-service PDFs — 100% offline and private on your phone.</p>
+          <div class="cta-row">
+            <a class="btn" href="https://apps.apple.com/app/id6840530294" target="_blank" rel="noopener">App Store (iPhone)</a>
+            <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.celikapps.homestaff" target="_blank" rel="noopener">Google Play (Android)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="faq">
+      <h2 data-i18n="faq_title">UAE Domestic Worker Final Settlement FAQ</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3 data-i18n="q1">Who qualifies for gratuity?</h3>
+          <p data-i18n="a1">Under the historical UAE domestic worker benchmark, a worker must complete at least 1 full year of continuous service. Unpaid leave days are excluded from service length.</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-i18n="q2">How is daily wage calculated?</h3>
+          <p data-i18n="a2">Daily wage is calculated as Monthly Basic Salary ÷ 30. Both gratuity and unused annual leave cash are based on this daily rate.</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-i18n="q3">Why keep signed salary receipts?</h3>
+          <p data-i18n="a3">At contract end, disputes almost always happen over undocumented cash payments, advances, or leave days. Keeping monthly signed receipts protects both the family and the worker.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 HomeStaff UAE · <a href="index.html">Home</a> · <a href="https://furkancelik16.github.io/celikapps/homestaff/privacy.html">Privacy Policy</a> · Contact: <a href="mailto:celikapps.dev@gmail.com">celikapps.dev@gmail.com</a>
+    </footer>
+  </div>
+
+  <script>
+    const T = {
+      en: {
+        dir: 'ltr', toggle: 'العربية', nav_app: 'Get the App',
+        badge: 'Free UAE Household Tool · No Sign-up',
+        h1: 'UAE Maid & Domestic Worker Gratuity & Final Settlement Calculator',
+        lead: 'Estimate end-of-service gratuity, unused annual leave pay, return ticket, and total final settlement in AED for your housemaid, nanny, driver, or cook — privately in your browser.',
+        inputs_title: 'Employment Details', l_start: 'Contract / Start Date', l_end: 'Last Working Day',
+        l_salary: 'Monthly Basic Salary (AED)', l_rate: 'Gratuity Rate (days / year)',
+        h_rate: 'Default 14 days/year (historical domestic worker benchmark).',
+        l_unpaid_leave: 'Unpaid Leave Days Taken', h_unpaid_leave: 'Deducted from continuous service days.',
+        l_unused_leave: 'Unused Annual Leave (days)', h_unused_leave: '30 days/year under UAE Domestic Workers Law.',
+        l_unpaid_sal: 'Unpaid / Final Month Salary (AED)', l_ticket: 'Return Ticket Value (AED, optional)',
+        l_advances: 'Outstanding Salary Advances (AED, deducted)',
+        res_label: 'Estimated Net Final Settlement', breakdown_title: 'Step-by-Step Breakdown',
+        b_gratuity: 'End-of-service gratuity estimate', b_leave: 'Unused annual leave cash',
+        b_salary: 'Unpaid / final month salary', b_ticket: 'Return ticket allowance',
+        b_advances: 'Less: salary advances', b_deadline: '10-day settlement deadline',
+        legal_warn: '<b>Estimate only — not legal advice.</b> Federal Decree-Law No. 9 of 2022 (Art. 22) leaves domestic worker gratuity rules to a Cabinet decision. This calculator uses 14 days/year (from repealed Law 10/2017) as a default estimate after 1 completed year. Always verify final figures with MOHRE or Tadbeer.',
+        cta_title: 'Export a bilingual signed PDF settlement & never miss a visa date',
+        cta_body: 'HomeStaff UAE tracks your maid or driver\'s visa, Emirates ID, WPS salary receipts, annual leave, and end-of-service PDFs — 100% offline and private on your phone.',
+        faq_title: 'UAE Domestic Worker Final Settlement FAQ',
+        q1: 'Who qualifies for gratuity?', a1: 'Under the historical UAE domestic worker benchmark, a worker must complete at least 1 full year of continuous service. Unpaid leave days are excluded from service length.',
+        q2: 'How is daily wage calculated?', a2: 'Daily wage is calculated as Monthly Basic Salary ÷ 30. Both gratuity and unused annual leave cash are based on this daily rate.',
+        q3: 'Why keep signed salary receipts?', a3: 'At contract end, disputes almost always happen over undocumented cash payments, advances, or leave days. Keeping monthly signed receipts protects both the family and the worker.'
+      },
+      ar: {
+        dir: 'rtl', toggle: 'English', nav_app: 'حمّل التطبيق',
+        badge: 'أداة مجانية للأسر في الإمارات · بلا تسجيل',
+        h1: 'حاسبة مكافأة نهاية الخدمة والمستحقات للعمالة المساعدة في الإمارات',
+        lead: 'احسب تقدير مكافأة نهاية الخدمة وبدل الإجازات غير المستخدمة وتذكرة السفر وصافي المستحقات النهائية بالدرهم الإماراتي للخادمة أو المربية أو السائق — بخصوصية تامة في متصفحك.',
+        inputs_title: 'بيانات العمل', l_start: 'تاريخ بداية العقد', l_end: 'آخر يوم عمل',
+        l_salary: 'الراتب الأساسي الشهري (درهم)', l_rate: 'معدل المكافأة (أيام / سنة)',
+        h_rate: 'الافتراضي 14 يومًا عن كل سنة (وفق القانون السابق للعمالة المساعدة).',
+        l_unpaid_leave: 'أيام الإجازة غير المدفوعة', h_unpaid_leave: 'تُخصم من مدة الخدمة المستمرة.',
+        l_unused_leave: 'أيام الإجازة السنوية غير المستخدمة', h_unused_leave: '30 يومًا في السنة وفق قانون العمالة المساعدة.',
+        l_unpaid_sal: 'رواتب غير مدفوعة / الشهر الأخير (درهم)', l_ticket: 'قيمة تذكرة العودة (درهم، اختياري)',
+        l_advances: 'السلف المتبقية (درهم، تُخصم)',
+        res_label: 'تقدير صافي المستحقات النهائية', breakdown_title: 'التفاصيل خطوة بخطوة',
+        b_gratuity: 'تقدير مكافأة نهاية الخدمة', b_leave: 'بدل الإجازة السنوية غير المستخدمة',
+        b_salary: 'الراتب غير المدفوع / الشهر الأخير', b_ticket: 'قيمة تذكرة السفر',
+        b_advances: 'يُخصم: السلف المتبقية', b_deadline: 'مهلة التسوية (10 أيام)',
+        legal_warn: '<b>تقدير توعوي وليس استشارة قانونية.</b> يحيل المرسوم بقانون اتحادي رقم 9 لسنة 2022 (المادة 22) ضوابط مكافأة نهاية الخدمة إلى قرار من مجلس الوزراء. تستخدم الحاسبة 14 يومًا لكل سنة كمرجع تقديري بعد إتمام سنة كاملة. يُرجى دائمًا التأكد من وزارة الموارد البشرية والتوطين أو تدبير.',
+        cta_title: 'أنشئ كشف مستحقات PDF بالعربية والإنجليزية ولا تنسَ موعد الإقامة',
+        cta_body: 'تطبيق HomeStaff يتابع إقامة الخادمة والهوية الإماراتية وإيصالات الرواتب الموقّعة والإجازات ومكافأة نهاية الخدمة — 100% بدون إنترنت وبخصوصية تامة على هاتفك.',
+        faq_title: 'أسئلة شائعة حول مستحقات العمالة المساعدة في الإمارات',
+        q1: 'متى تستحق مكافأة نهاية الخدمة؟', a1: 'وفق المرجع السابق للعمالة المساعدة، يشترط إتمام سنة كاملة على الأقل من الخدمة المستمرة، وتُستبعد أيام الإجازة غير المدفوعة.',
+        q2: 'كيف يُحسب الأجر اليومي؟', a2: 'يُحسب الأجر اليومي بقسمة الراتب الأساسي الشهري على 30، ويُعتمد عليه في حساب المكافأة وبدل الإجازة.',
+        q3: 'لماذا توثيق إيصالات الراتب مهم؟', a3: 'أغلب الخلافات عند انتهاء العقد تحدث بسبب المدفوعات النقدية أو السلف أو الإجازات غير الموثّقة. توثيق الإيصال الشهري يحمي الأسرة والعامل معًا.'
+      }
+    };
+
+    let lang = 'en';
+    const r2 = n => Math.round((Number(n) || 0) * 100) / 100;
+    const fmt = n => 'AED ' + r2(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function parseISO(s) {
+      const [y, m, d] = (s || '').split('-').map(Number);
+      if (!y || !m || !d) return null;
+      return new Date(Date.UTC(y, m - 1, d));
+    }
+
+    function completedYears(start, end) {
+      let y = end.getUTCFullYear() - start.getUTCFullYear();
+      const mDiff = end.getUTCMonth() - start.getUTCMonth();
+      if (mDiff < 0 || (mDiff === 0 && end.getUTCDate() < start.getUTCDate())) y--;
+      return Math.max(0, y);
+    }
+
+    function calculate() {
+      const sDate = parseISO(document.getElementById('startDate').value);
+      const eDate = parseISO(document.getElementById('endDate').value);
+      const salary = Math.max(0, Number(document.getElementById('salary').value) || 0);
+      const daysPerYear = Math.max(0, Number(document.getElementById('daysPerYear').value) || 0);
+      const unpaidDays = Math.max(0, Number(document.getElementById('unpaidDays').value) || 0);
+      const unusedLeave = Math.max(0, Number(document.getElementById('unusedLeave').value) || 0);
+      const unpaidSalary = Math.max(0, Number(document.getElementById('unpaidSalary').value) || 0);
+      const ticketValue = Math.max(0, Number(document.getElementById('ticketValue').value) || 0);
+      const advances = Math.max(0, Number(document.getElementById('advances').value) || 0);
+
+      const daily = salary / 30;
+      let years = 0, gratuity = 0, eligible = false, deadlineStr = '—';
+
+      if (sDate && eDate && eDate >= sDate) {
+        const grossDays = Math.round((eDate - sDate) / 86400000) + 1;
+        const serviceDays = Math.max(0, grossDays - unpaidDays);
+        years = serviceDays / 365;
+        eligible = completedYears(sDate, eDate) >= 1 && serviceDays >= 365;
+        gratuity = eligible ? r2(daily * daysPerYear * years) : 0;
+        const dl = new Date(eDate.getTime() + 10 * 86400000);
+        deadlineStr = dl.toISOString().slice(0, 10);
+      }
+
+      const leaveCash = r2(unusedLeave * daily);
+      const net = r2(gratuity + leaveCash + unpaidSalary + ticketValue - advances);
+
+      document.getElementById('netTotal').textContent = fmt(net);
+      const yrsText = r2(years).toFixed(2);
+      const dailyText = fmt(daily);
+      if (lang === 'ar') {
+        document.getElementById('serviceSummary').textContent = `${yrsText} سنة خدمة · الأجر اليومي: ${dailyText}${eligible ? '' : ' (أقل من سنة — غير مستحق للمكافأة)'}`;
+      } else {
+        document.getElementById('serviceSummary').textContent = `${yrsText} yrs service · Daily wage: ${dailyText}${eligible ? '' : ' (< 1 yr — not eligible for gratuity)'}`;
+      }
+      document.getElementById('outGratuity').textContent = fmt(gratuity);
+      document.getElementById('outLeave').textContent = fmt(leaveCash);
+      document.getElementById('outSalary').textContent = fmt(unpaidSalary);
+      document.getElementById('outTicket').textContent = fmt(ticketValue);
+      document.getElementById('outAdvances').textContent = '- ' + fmt(advances);
+      document.getElementById('outDeadline').textContent = deadlineStr;
+    }
+
+    function applyLang() {
+      const dict = T[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = dict.dir;
+      document.getElementById('lang-toggle').textContent = dict.toggle;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.innerHTML = dict[k];
+      });
+      calculate();
+    }
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      lang = lang === 'en' ? 'ar' : 'en';
+      applyLang();
+    });
+    document.querySelectorAll('input').forEach(el => el.addEventListener('input', calculate));
+    calculate();
+  </script>
+</body>
+</html>
