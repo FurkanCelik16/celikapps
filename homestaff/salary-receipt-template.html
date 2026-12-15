@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free UAE Maid &amp; Domestic Worker Salary Receipt Generator (English + Arabic PDF) — HomeStaff UAE</title>
+  <meta name="description" content="Create a clean bilingual English & Arabic monthly salary receipt (payslip) for your housemaid, nanny, or driver in the UAE. Print or save as PDF free — no sign-up, runs privately in your browser.">
+  <link rel="icon" href="img/icon.svg">
+  <meta property="og:title" content="Free UAE Maid Salary Receipt Generator (EN + AR Printable PDF)">
+  <meta property="og:description" content="Generate a bilingual English & Arabic salary slip for your domestic helper in seconds. Print or Save as PDF for free.">
+  <meta property="og:image" content="img/05-payment.jpg">
+  <style>
+    @font-face { font-family: Manrope; font-weight: 200 800; font-display: swap; src: url("fonts/Manrope-latin-var.woff2") format("woff2"); }
+    :root { --bg: #F7F5F0; --surface: #fff; --text: #10201D; --text-2: #4A5753; --primary: #0B3B36; --soft: #E4EEEA; --border: #E7E2D8; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #07110F; --surface: #0E1A17; --text: #E9F0ED; --text-2: #AEBDB8; --primary: #7ED3C2; --soft: #123530; --border: #1E302B; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 Manrope, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    a { color: var(--primary); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 19px; color: var(--text); text-decoration: none; }
+    .brand img { width: 34px; height: 34px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--primary); color: #fff; font-weight: 700; text-decoration: none; border: 0; font-size: 15px; cursor: pointer; }
+    @media (prefers-color-scheme: dark) { .btn { color: #06201d; } }
+    .btn.ghost { background: var(--soft); color: var(--text); }
+    .tool-nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 18px; }
+    .tool-nav a { font-size: 13.5px; font-weight: 650; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text-2); }
+    .tool-nav a.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    @media (prefers-color-scheme: dark) { .tool-nav a.active { color: #06201d; } }
+    .hero-mini { padding: 12px 0 22px; }
+    .hero-mini h1 { font-size: clamp(25px, 4vw, 36px); line-height: 1.14; margin: 0 0 8px; letter-spacing: -.4px; }
+    .hero-mini p { color: var(--text-2); margin: 0; max-width: 720px; }
+    .grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 22px; align-items: start; }
+    .card { background: var(--surface); border-radius: 20px; padding: 22px; border: 1px solid var(--border); }
+    .card h2 { font-size: 19px; margin: 0 0 14px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 650; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: 15px/1.3 inherit; }
+    input:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; }
+    /* Printable bilingual receipt sheet (always light paper style) */
+    .paper { background: #fff; color: #10201D; border: 1px solid #DCD6C8; border-radius: 16px; padding: 28px; box-shadow: 0 12px 32px rgba(0,0,0,.07); }
+    .paper-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0B3B36; padding-bottom: 14px; margin-bottom: 18px; gap: 12px; }
+    .paper-head h3 { margin: 0; font-size: 20px; color: #0B3B36; }
+    .paper-head .ar { direction: rtl; text-align: right; font-size: 19px; font-weight: 800; color: #0B3B36; }
+    .r-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+    .r-table td { padding: 9px 4px; border-bottom: 1px solid #ECE7DC; font-size: 14.5px; }
+    .r-table td.en { color: #54615E; width: 34%; }
+    .r-table td.val { text-align: center; font-weight: 700; color: #10201D; }
+    .r-table td.ar { direction: rtl; text-align: right; color: #54615E; width: 34%; }
+    .r-amount { background: #F2EFE8; border-radius: 10px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; margin: 16px 0; }
+    .r-amount .big { font-size: 22px; font-weight: 800; color: #0B3B36; }
+    .ack { font-size: 13px; color: #4A5753; margin: 12px 0 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .ack .ar { direction: rtl; text-align: right; }
+    .sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
+    .sig-line { border-top: 1px solid #8A9693; padding-top: 6px; font-size: 12.5px; color: #54615E; display: flex; justify-content: space-between; }
+    .paper-foot { margin-top: 22px; font-size: 11.5px; color: #7C8A87; display: flex; justify-content: space-between; }
+    .cta-box { background: var(--soft); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-top: 18px; }
+    .cta-box h3 { margin: 0 0 6px; font-size: 17px; }
+    .cta-box p { margin: 0 0 12px; font-size: 14px; color: var(--text-2); }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    footer { padding: 28px 0 44px; color: var(--text-2); font-size: 14px; }
+    @media (max-width: 860px) { .grid, .field-row { grid-template-columns: 1fr; } }
+    @media print {
+      body { background: #fff; }
+      header.top, .tool-nav, .hero-mini, .no-print, .cta-box, footer { display: none !important; }
+      .grid { display: block; }
+      .paper { box-shadow: none; border: 0; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="index.html"><img src="img/icon.svg" alt="">HomeStaff UAE</a>
+      <a class="btn" href="https://apps.apple.com/app/id6840530294" target="_blank" rel="noopener">Get the App</a>
+    </header>
+
+    <nav class="tool-nav" aria-label="Free UAE Household Tools">
+      <a href="gratuity-calculator.html">Gratuity Calculator</a>
+      <a href="leave-calculator.html">Annual Leave &amp; Ticket Calculator</a>
+      <a href="salary-receipt-template.html" class="active">Free Salary Receipt Generator</a>
+    </nav>
+
+    <div class="hero-mini">
+      <h1>Free UAE Maid &amp; Domestic Worker Salary Receipt Generator (EN + AR)</h1>
+      <p>Create a bilingual English &amp; Arabic monthly salary slip for your housemaid, nanny, or driver and print or save as PDF — 100% private in your browser, nothing is uploaded.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card no-print">
+        <h2>Receipt Details</h2>
+        <div class="field">
+          <label for="employer">Employer / Household Name</label>
+          <input id="employer" value="Al Mansoori Household" placeholder="e.g. Smith Family">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="worker">Worker Full Name</label>
+            <input id="worker" value="Maria Santos" placeholder="Full name">
+          </div>
+          <div class="field">
+            <label for="role">Role</label>
+            <select id="role">
+              <option value="Housemaid|خادمة منزلية">Housemaid / خادمة</option>
+              <option value="Nanny|مربية أطفال">Nanny / مربية</option>
+              <option value="Private Driver|سائق خاص">Driver / سائق</option>
+              <option value="Cook|طباخ">Cook / طباخ</option>
+              <option value="Gardener|بستاني">Gardener / بستاني</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="month">Salary Month</label>
+            <input type="month" id="month" value="2026-12">
+          </div>
+          <div class="field">
+            <label for="payDate">Payment Date</label>
+            <input type="date" id="payDate" value="2026-12-15">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="amount">Amount Paid (AED)</label>
+            <input type="number" id="amount" min="0" step="50" value="2500">
+          </div>
+          <div class="field">
+            <label for="method">Payment Method</label>
+            <select id="method">
+              <option value="Cash|نقدًا">Cash / نقدًا</option>
+              <option value="WPS|نظام حماية الأجور (WPS)">WPS</option>
+              <option value="Bank Transfer|تحويل بنكي">Bank Transfer / تحويل بنكي</option>
+              <option value="Exchange House|شركة صرافة">Exchange House / شركة صرافة</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Notes / Reference (optional)</label>
+          <input id="notes" placeholder="e.g. Paid in full, transfer ref #12345">
+        </div>
+        <div class="cta-row" style="margin-top:16px">
+          <button class="btn" type="button" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="paper" id="receipt">
+          <div class="paper-head">
+            <div>
+              <h3>SALARY RECEIPT</h3>
+              <div style="font-size:13px;color:#54615E">UAE Domestic Worker Payslip</div>
+            </div>
+            <div class="ar">
+              إيصال استلام راتب
+              <div style="font-size:13px;font-weight:500;color:#54615E">العمالة المساعدة — الإمارات</div>
+            </div>
+          </div>
+
+          <table class="r-table">
+            <tr><td class="en">Employer</td><td class="val" id="pEmployer">—</td><td class="ar">صاحب العمل</td></tr>
+            <tr><td class="en">Worker Name</td><td class="val" id="pWorker">—</td><td class="ar">اسم العامل</td></tr>
+            <tr><td class="en">Role</td><td class="val" id="pRole">—</td><td class="ar">المهنة</td></tr>
+            <tr><td class="en">Salary For Month</td><td class="val" id="pMonth">—</td><td class="ar">عن شهر</td></tr>
+            <tr><td class="en">Payment Date</td><td class="val" id="pDate">—</td><td class="ar">تاريخ الدفع</td></tr>
+            <tr><td class="en">Payment Method</td><td class="val" id="pMethod">—</td><td class="ar">طريقة الدفع</td></tr>
+            <tr id="rowNotes" style="display:none"><td class="en">Notes / Ref</td><td class="val" id="pNotes">—</td><td class="ar">ملاحظات</td></tr>
+          </table>
+
+          <div class="r-amount">
+            <span style="font-weight:700">Amount Paid</span>
+            <span class="big" id="pAmount">AED 2,500.00</span>
+            <span style="font-weight:700;direction:rtl">المبلغ المدفوع</span>
+          </div>
+
+          <div class="ack">
+            <div>I confirm that I have received the full salary amount stated above for the specified month.</div>
+            <div class="ar">أقرّ بأنني استلمت كامل مبلغ الراتب الموضح أعلاه عن الشهر المحدد.</div>
+          </div>
+
+          <div class="sigs">
+            <div class="sig-line"><span>Worker Signature</span><span dir="rtl">توقيع العامل</span></div>
+            <div class="sig-line"><span>Employer Signature</span><span dir="rtl">توقيع صاحب العمل</span></div>
+          </div>
+
+          <div class="paper-foot">
+            <span>Generated with HomeStaff UAE (Private Offline Organizer)</span>
+            <span id="pToday"></span>
+          </div>
+        </div>
+
+        <div class="cta-box no-print">
+          <h3>Want on-screen signatures &amp; automatic monthly history?</h3>
+          <p>In HomeStaff UAE, your helper signs right on your phone screen and you get a ready-to-share bilingual PDF receipt + visa &amp; Emirates ID expiry reminders — 100% offline.</p>
+          <div class="cta-row">
+            <a class="btn" href="https://apps.apple.com/app/id6840530294" target="_blank" rel="noopener">App Store (iPhone)</a>
+            <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.celikapps.homestaff" target="_blank" rel="noopener">Google Play (Android)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 HomeStaff UAE · <a href="index.html">Home</a> · <a href="gratuity-calculator.html">Gratuity Calculator</a> · <a href="leave-calculator.html">Annual Leave Calculator</a> · <a href="mailto:celikapps.dev@gmail.com">celikapps.dev@gmail.com</a>
+    </footer>
+  </div>
+
+  <script>
+    function render() {
+      document.getElementById('pEmployer').textContent = document.getElementById('employer').value || '—';
+      document.getElementById('pWorker').textContent = document.getElementById('worker').value || '—';
+      const [rEn, rAr] = document.getElementById('role').value.split('|');
+      document.getElementById('pRole').textContent = `${rEn} / ${rAr}`;
+      document.getElementById('pMonth').textContent = document.getElementById('month').value || '—';
+      document.getElementById('pDate').textContent = document.getElementById('payDate').value || '—';
+      const [mEn, mAr] = document.getElementById('method').value.split('|');
+      document.getElementById('pMethod').textContent = `${mEn} / ${mAr}`;
+      const amt = Math.max(0, Number(document.getElementById('amount').value) || 0);
+      document.getElementById('pAmount').textContent = 'AED ' + amt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const notes = document.getElementById('notes').value.trim();
+      document.getElementById('rowNotes').style.display = notes ? '' : 'none';
+      document.getElementById('pNotes').textContent = notes;
+      document.getElementById('pToday').textContent = new Date().toISOString().slice(0, 10);
+    }
+    document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>
